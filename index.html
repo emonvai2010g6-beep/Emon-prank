@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152f">
+<title>তোমার জন্য সারপ্রাইজ!</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#fff;
+background:radial-gradient(circle at top,#343c79,#10152f 65%)}
+.card{width:min(100%,440px);padding:30px 22px;text-align:center;
+border:1px solid #ffffff2e;border-radius:24px;background:#ffffff17;
+box-shadow:0 18px 55px #0006}
+.gift{font-size:54px;margin-bottom:8px}
+h1{margin:8px 0 12px;font-size:clamp(27px,7vw,36px)}
+p{color:#e0e5ff;line-height:1.7}
+button{width:100%;margin-top:18px;padding:16px 18px;border:0;border-radius:14px;
+color:white;font-size:20px;font-weight:800;background:linear-gradient(135deg,#20b86a,#087d49);cursor:pointer}
+#videoArea{display:none;margin-top:22px}
+video{width:100%;border-radius:14px;background:#000}
+.small{font-size:13px;color:#c4cbed;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="gift">🎁</div>
+  <h1>১০০ টাকা পাবেন!</h1>
+  <p>আপনার জন্য একটি বিশেষ সারপ্রাইজ অপেক্ষা করছে।<br>দেখতে নিচের বাটনে চাপ দিন।</p>
+  <button id="revealBtn" type="button">এখানে ক্লিক করুন 🎉</button>
+  <section id="videoArea">
+    <p>আপনার সারপ্রাইজ ভিডিও! ❤️</p>
+    <video id="surpriseVideo" controls playsinline preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      আপনার ব্রাউজার ভিডিও চালাতে পারছে না।
+    </video>
+  </section>
+  <div class="small">শুধু মজার সারপ্রাইজ — এটি কোনো আসল টাকা দেওয়ার অফার নয়।</div>
+</main>
+<script>
+const btn=document.getElementById('revealBtn');
+const area=document.getElementById('videoArea');
+const video=document.getElementById('surpriseVideo');
+btn.addEventListener('click',()=>{
+  area.style.display='block';
+  btn.textContent='ভিডিও চালু করুন ▶';
+  video.play().catch(()=>{});
+  area.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
